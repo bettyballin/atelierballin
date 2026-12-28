@@ -6,27 +6,16 @@ Kein Build-Schritt: Der Hauptordner dieses Repos **ist** die Website.
 ## Auf STRATO bringen (einmalig)
 
 1. Per SSH auf dem Webspace anmelden.
-2. Lesezugriff für das private Repo einrichten:
+2. Repo klonen:
 
    ```bash
-   ssh-keygen -t ed25519 -f ~/.ssh/atelierballin -N ""
-   cat ~/.ssh/atelierballin.pub
+   git clone https://github.com/bettyballin/atelierballin.git atelierballin
    ```
 
-   Die ausgegebene Zeile bei GitHub unter *Settings → Deploy keys → Add deploy key* einfügen, **ohne** Schreibrecht.
-
-3. Repo klonen:
-
-   ```bash
-   GIT_SSH_COMMAND="ssh -i ~/.ssh/atelierballin" git clone git@github.com:bettyballin/atelierballin.git atelierballin
-   cd atelierballin
-   git config core.sshCommand "ssh -i ~/.ssh/atelierballin"
-   ```
-
-4. In der STRATO-Domainverwaltung `atelierballin.de` auf den Ordner `/atelierballin` zeigen lassen.
-5. SSL für `atelierballin.de` und `www.atelierballin.de` einschalten, erst danach die Seite aufrufen. Die `.htaccess` leitet immer auf HTTPS um.
-6. Bei STRATO das Postfach oder den Alias `website@atelierballin.de` anlegen. Das ist der Absender des Kontaktformulars.
-7. Eine Testnachricht über das Formular schicken.
+3. In der STRATO-Domainverwaltung `atelierballin.de` auf den Ordner `/atelierballin` zeigen lassen.
+4. SSL für `atelierballin.de` und `www.atelierballin.de` einschalten, erst danach die Seite aufrufen. Die `.htaccess` leitet immer auf HTTPS um.
+5. Bei STRATO das Postfach oder den Alias `website@atelierballin.de` anlegen. Das ist der Absender des Kontaktformulars.
+6. Eine Testnachricht über das Formular schicken.
 
 ## Änderungen veröffentlichen
 
@@ -45,6 +34,6 @@ cd ~/atelierballin && git pull
 | `assets/js/site.js` | Seidenstoff, Animationen, Formular |
 | `.htaccess` | HTTPS, Weiterleitungen, Sicherheits-Header |
 
-Zugangsdaten gehören nicht in dieses Repo. `.vscode/` und `sftp.json` stehen deshalb in der `.gitignore`.
+Dieses Repo ist öffentlich, Zugangsdaten gehören nicht hinein. `.vscode/` und `sftp.json` stehen deshalb in der `.gitignore`.
 
 Schriften: Bodoni Moda und Figtree, beide unter der SIL Open Font License (Lizenztexte in `assets/fonts/`).
