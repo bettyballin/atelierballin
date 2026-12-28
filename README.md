@@ -23,6 +23,8 @@ Kein Build-Schritt: Der Hauptordner dieses Repos **ist** die Website.
 cd ~/atelierballin && git pull
 ```
 
+Nach einer Änderung an `site.css` oder `site.js` in den HTML-Dateien und in `contact.php` die Nummer hinter `?v=` ändern (egal worauf). Sonst zeigen Browser noch eine Weile die alte Datei aus dem Zwischenspeicher.
+
 ## Was wo liegt
 
 | Datei | Inhalt |

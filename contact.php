@@ -60,7 +60,7 @@ function respond(bool $ok, string $code, int $status, array $text, bool $wantsJs
     $h = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     echo '<!DOCTYPE html><html lang="' . ($text['home'] === 'en/' ? 'en' : 'de') . '"><head><meta charset="UTF-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
-        . '<title>' . $h($title) . '</title><link rel="stylesheet" href="assets/css/site.css"></head>'
+        . '<title>' . $h($title) . '</title><link rel="stylesheet" href="assets/css/site.css?v=f88cf5ba"></head>'
         . '<body><main class="wrap"><div class="schmal"><h1>' . $h($title) . '</h1><p>' . $h($msg) . '</p>'
         . '<p><a class="knopf" href="' . $h($text['home']) . '">' . $h($text['back']) . '</a></p></div></main></body></html>';
     exit;
