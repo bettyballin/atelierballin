@@ -1,0 +1,52 @@
+# atelierballin.de – Apache-Konfiguration (STRATO Webspace)
+# Jeder Block steht in <IfModule>, damit ein fehlendes Modul die Seite nie lahmlegt.
+
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+AddType font/woff2 .woff2
+AddType image/webp .webp
+AddType image/svg+xml .svg
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Immer HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # www -> ohne www
+  RewriteCond %{HTTP_HOST} ^www\.atelierballin\.de$ [NC]
+  RewriteRule ^ https://atelierballin.de%{REQUEST_URI} [L,R=301]
+  # index.html -> /
+  RewriteCond %{THE_REQUEST} \s/(en/)?index\.html[\s?] [NC]
+  RewriteRule ^(en/)?index\.html$ /$1 [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Bewusst ohne includeSubDomains, damit spätere Subdomains nicht ausgesperrt werden.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpg|svg|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml text/plain
+</IfModule>
+
+# Repo-Dateien nie ausliefern (wichtig, weil die Seite per git clone auf dem Webspace liegt)
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(\.git.*|.*\.(md|yml|yaml|json|log|bak|sh))$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+RedirectMatch 404 /\.git
+RedirectMatch 404 /\.vscode
