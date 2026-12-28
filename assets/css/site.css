@@ -1,5 +1,5 @@
 /* Atelier Ballin – Gestaltung. Alle Schriften liegen auf dem eigenen Server. */
-@font-face { font-family: "Jost"; src: url(../fonts/jost-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Libre Caslon Display"; src: url(../fonts/libre-caslon-display-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url(../fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
@@ -7,11 +7,10 @@
   --petrol: #0b252b;
   --leise: #48626a;
   --seide: #f0d9cc;
-  --boden: #e3c4b4;
   --wand: #e6ebea;
   --linie: #b9c6c8;
   --rand: clamp(22px, 4.4vw, 72px);
-  --jost: "Jost", Futura, "Century Gothic", sans-serif;
+  --caslon: "Libre Caslon Display", "Big Caslon", Didot, Georgia, serif;
   --grotesk: "Hanken Grotesk", system-ui, sans-serif;
 }
 
@@ -19,7 +18,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: #fff; color: var(--petrol); font: 400 18px/1.6 var(--grotesk); overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
-h1, h2, h3 { font: 300 1em/1 var(--jost); margin: 0; letter-spacing: -.015em; }
+h1, h2, h3 { font: 400 1em/1 var(--caslon); margin: 0; letter-spacing: -.015em; }
 p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 5px; }
@@ -30,40 +29,24 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 
 /* Kopfzeile */
 .kopf { position: absolute; z-index: 20; inset: 0 0 auto; padding: 22px var(--rand); display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 16px; font-weight: 500; }
-.kopf .marke { font: 300 25px/1 var(--jost); text-decoration: none; padding: 10px 0; }
+.kopf .marke { font: 400 25px/1 var(--caslon); text-decoration: none; padding: 10px 0; }
 .kopf nav { display: flex; gap: clamp(18px, 2.6vw, 44px); }
 .kopf nav a { text-decoration: none; padding: 10px 0; }
 .kopf nav a:hover { text-decoration: underline; }
 
-/* Auftakt: Wand, Boden und ein Bogenfenster mit Blick aufs Meer. Die Sonne steuert site.js über --tief und --abend */
-.auftakt { position: relative; height: 100vh; height: 100svh; min-height: 600px; max-height: 1180px; background: linear-gradient(var(--seide) 78%, var(--boden) 78%); overflow: hidden; }
-.auftakt h1 { position: absolute; inset: 0; font-size: min(18vw, 32.5vh); font-size: min(18vw, 32.5svh); letter-spacing: -.045em; }
-.auftakt h1 span { position: absolute; white-space: nowrap; }
-.auftakt .eins { top: .36em; left: calc(var(--rand) - .02em); }
-.auftakt .zwei { top: 1.22em; left: calc(var(--rand) - .045em); }
-.fenster { position: absolute; right: calc(var(--rand) * 1.6); bottom: 22%; height: min(66%, 54vw); aspect-ratio: 2 / 3; }
-.fenster svg { width: 100%; height: 100%; }
-.fenster::after { content: ""; position: absolute; left: -4%; right: -4%; bottom: -10px; height: 14px; background: #fff; box-shadow: 0 10px 18px -8px rgb(90 50 30 / .35); }
-.sonne { transform: translateY(calc(var(--tief, 0) * 260px)); }
-.abend { opacity: var(--abend, 0); }
-.w-a { fill: #5f949b; animation: treibt 19s linear infinite; }
-.w-b { fill: #3d757e; animation: treibt 27s linear infinite reverse; }
-.w-c { fill: #255860; animation: treibt 36s linear infinite; }
-.segel { transform: translateX(150px); animation: segelt 120s linear -46s infinite; }
-.pause .fenster * { animation-play-state: paused; }
-@keyframes treibt { to { transform: translateX(200px); } }
-@keyframes segelt { from { transform: translateX(-60px); } to { transform: translateX(460px); } }
-.zeile { position: absolute; inset: auto var(--rand) 0; height: 22%; display: flex; align-items: center; gap: 40px; }
-.zeile strong { font: 300 clamp(26px, 2.3vw, 38px)/1.12 var(--jost); }
+/* Auftakt: oben bewegt sich der Seidenstoff (WebGL) und läuft weich ins Dunkle aus, der Name steht still darunter */
+.auftakt { position: relative; height: 100vh; height: 100svh; min-height: 600px; max-height: 1180px; background: var(--nacht); color: var(--seide); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--rand) clamp(26px, 4.4vh, 48px); }
+.auftakt canvas { position: absolute; inset: 0 0 auto; width: 100%; height: 64%; display: block; }
+.auftakt h1 { position: relative; font-size: min((100vw - 2 * var(--rand)) / 4.63, 38vh); line-height: .8; letter-spacing: -.02em; margin-left: .03em; white-space: nowrap; }
+.zeile { position: relative; margin-top: clamp(24px, 4vh, 44px); display: flex; justify-content: space-between; align-items: center; gap: 24px; color: #fff; }
+.zeile strong { font: 400 clamp(26px, 2.3vw, 38px)/1.12 var(--caslon); }
 .taste { display: inline-block; background: var(--seide); color: var(--petrol); border: 0; border-radius: 2px; padding: 15px 28px; font: 600 17px/1.4 var(--grotesk); text-decoration: none; cursor: pointer; }
 .taste:hover { background: #fff; }
-.auftakt .taste { background: var(--petrol); color: #fff; }
-.auftakt .taste:hover { background: #1f444c; }
 .taste[disabled] { opacity: .6; cursor: default; }
 
 /* Haltung */
 .haltung { padding: clamp(110px, 19vh, 240px) var(--rand); }
-.haltung p { font: 300 clamp(38px, 6.1vw, 108px)/1.03 var(--jost); letter-spacing: -.022em; max-width: 13.5em; text-wrap: balance; }
+.haltung p { font: 400 clamp(38px, 6.1vw, 108px)/1.03 var(--caslon); letter-spacing: -.022em; max-width: 13.5em; text-wrap: balance; }
 
 /* Die Wand */
 .wand { background: var(--wand); }
@@ -78,13 +61,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .bild img { width: 100%; height: auto; aspect-ratio: 1.82; object-fit: cover; object-position: top; transform-origin: 50% 0; }
 .bild.quadrat img { aspect-ratio: 1.02; }
 .schild { display: block; max-width: 21em; font-size: 16px; line-height: 1.5; }
-.schild b { display: block; font: 300 29px/1.15 var(--jost); margin-bottom: 6px; }
+.schild b { display: block; font: 400 29px/1.15 var(--caslon); margin-bottom: 6px; }
 .schild i { font-style: normal; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; display: inline-block; padding-top: 8px; }
 .werk:hover .schild i { text-decoration-thickness: 2px; }
-.ausgang { max-width: 30em; }
-.ausgang h3 { font-size: 34px; margin-bottom: 8px; }
-.ausgang .titel { margin-bottom: 8px; }
-.ausgang li + li { margin-top: 28px; }
 
 /* Vom Entwurf zum Bild */
 .werden { padding: clamp(90px, 14vh, 190px) var(--rand); }
@@ -111,7 +90,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .person .foto { overflow: hidden; }
 .person .foto img { width: 100%; height: auto; aspect-ratio: .84; object-fit: cover; }
 .person .text { display: grid; gap: 22px; align-content: end; }
-.person .gross { font: 300 clamp(27px, 2.7vw, 44px)/1.18 var(--jost); letter-spacing: -.01em; max-width: 16em; }
+.person .gross { font: 400 clamp(27px, 2.7vw, 44px)/1.18 var(--caslon); letter-spacing: -.01em; max-width: 16em; }
 .person .klein { color: var(--leise); max-width: 32em; }
 
 /* Kontakt */
@@ -120,7 +99,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .anschrift { display: grid; gap: 16px; font-size: 19px; align-content: start; color: #dbe5e6; }
 form { display: grid; gap: 30px; }
 form label { display: block; font-size: 16px; color: #dbe5e6; }
-form input, form textarea { width: 100%; background: none; color: #fff; border: 0; border-bottom: 1px solid #7f979c; border-radius: 0; padding: 10px 0 12px; font: 300 clamp(22px, 1.9vw, 28px)/1.35 var(--jost); }
+form input, form textarea { width: 100%; background: none; color: #fff; border: 0; border-bottom: 1px solid #7f979c; border-radius: 0; padding: 10px 0 12px; font: 400 clamp(22px, 1.9vw, 28px)/1.35 var(--caslon); }
 form textarea { resize: vertical; min-height: 120px; }
 form input:focus, form textarea:focus { outline: 0; border-bottom-color: var(--seide); box-shadow: 0 1px 0 var(--seide); }
 form [aria-invalid="true"] { border-bottom-color: #ff9d80; }
@@ -135,7 +114,7 @@ form [aria-invalid="true"] { border-bottom-color: #ff9d80; }
 .fuss div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; }
 .fuss nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .fuss a { padding: 10px 0; }
-.fuss .riesig { display: block; font: 300 calc((100vw - 2 * var(--rand)) / 4.62)/.8 var(--jost); letter-spacing: -.03em; color: #14363e; white-space: nowrap; margin: .22em 0 -.1em -.02em; user-select: none; }
+.fuss .riesig { display: block; font: 400 calc((100vw - 2 * var(--rand)) / 4.34)/.8 var(--caslon); letter-spacing: -.03em; color: #14363e; white-space: nowrap; margin: .22em 0 -.1em -.073em; user-select: none; }
 
 /* Impressum, Datenschutz, 404 */
 .schlicht { background: var(--nacht); }
@@ -159,19 +138,17 @@ body:has(> .schlicht) > main { flex: 1; }
   .kopf nav { width: 100%; }
   .schlicht .kopf nav { width: auto; }
   .kopf nav a[hreflang] { margin-left: auto; }
-  .mit-auftakt .kopf { color: var(--petrol); }
-  .auftakt { background: linear-gradient(var(--seide) 74%, var(--boden) 74%); }
-  .auftakt h1 { font-size: calc((100vw - 2 * var(--rand)) / 4.52); }
-  .auftakt .eins { top: 1.06em; }
-  .auftakt .zwei { top: 1.06em; left: auto; right: var(--rand); }
-  .fenster { height: 49%; bottom: 26%; right: auto; left: 50%; transform: translateX(-50%); }
-  .zeile { height: 26%; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; }
+  .auftakt canvas { height: 58%; }
+  .auftakt h1 { font-size: min((100vw - 2 * var(--rand)) / 2.44, 20vh); line-height: .86; }
+  .auftakt h1 span { display: block; }
+  .auftakt .zwei { margin-left: -.065em; }
+  .zeile { flex-direction: column; align-items: flex-start; gap: 18px; }
   .fuss div { padding-bottom: 6px; }
 }
 @media (min-width: 760px) {
   .kopf { position: fixed; mix-blend-mode: difference; transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
   .runter .kopf:not(:focus-within) { transform: translateY(-110%); }
-  .schlicht .kopf { mix-blend-mode: normal; }
+  .schlicht .kopf, .mit-auftakt:not(.weiter) .kopf { mix-blend-mode: normal; }
   .mit-auftakt .marke { opacity: var(--marke, 0); }
   .tafel { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 7vw, 120px); }
   .leinwand { height: 100vh; margin: 0 0 0 calc(var(--rand) * -1); padding: 0; display: grid; align-items: center; }
@@ -187,6 +164,8 @@ body:has(> .schlicht) > main { flex: 1; }
   .kontakt { grid-template-columns: 6fr 5fr; }
 }
 
+@media (min-width: 760px) and (max-aspect-ratio: 1/1) { .auftakt canvas { height: 84%; } }
+
 /* Auf großen Bildschirmen geht man an der Wand entlang (nur wenn das Skript läuft) */
 @media (min-width: 1000px) and (min-height: 560px) {
   .geht .wand { height: var(--weg, 300vh); }
@@ -197,13 +176,10 @@ body:has(> .schlicht) > main { flex: 1; }
   .geht .bild img { width: auto; height: var(--h); }
   .geht .w1 { --h: 50vh; padding-top: 13vh; }
   .geht .w2 { --h: 39vh; padding-top: 26vh; flex-direction: row; align-items: flex-end; align-self: flex-start; }
-  .geht .w3 { --h: 45vh; padding-top: 13vh; }
-  .geht .w4 { --h: 45vh; padding-top: 18vh; }
-  .geht .w5 { --h: 41vh; padding-top: 14vh; }
+  .geht .w3 { --h: 50vh; padding-top: 13vh; }
+  .geht .w4 { --h: 45vh; padding-top: 16vh; }
   .geht .w2 .schild { width: 15em; }
   .geht .einstieg { width: min(43vw, 44em); }
-  .geht .ausgang { width: 31em; padding-bottom: 8vh; }
-  .geht .ausgang .titel { font-size: clamp(46px, 5vw, 84px); }
 }
-@media (min-width: 1000px) and (min-height: 560px) and (max-height: 700px) { .geht .w1 { --h: 44vh; } .geht .w4 { --h: 42vh; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fenster * { animation: none; } }
+@media (min-width: 1000px) and (min-height: 560px) and (max-height: 700px) { .geht :is(.w1, .w3) { --h: 44vh; } .geht .w4 { --h: 42vh; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
