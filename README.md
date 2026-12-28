@@ -39,4 +39,4 @@ Nach einer Änderung an `site.css` oder `site.js` in den HTML-Dateien und in `co
 
 Dieses Repo ist öffentlich, Zugangsdaten gehören nicht hinein. `.vscode/` und `sftp.json` stehen deshalb in der `.gitignore`.
 
-Schriften: Libre Caslon Display und Hanken Grotesk, beide unter der SIL Open Font License (Lizenztexte in `assets/fonts/`).
+Schrift: Instrument Sans unter der SIL Open Font License (Lizenztext in `assets/fonts/`).
