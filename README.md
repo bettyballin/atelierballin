@@ -33,9 +33,9 @@ Nach einer Änderung an `site.css` oder `site.js` in den HTML-Dateien und in `co
 | `impressum.html`, `en/legal.html` | Impressum und Datenschutz |
 | `contact.php` | Kontaktformular, Empfänger und Absender stehen ganz oben |
 | `assets/css/site.css` | Gestaltung, Farben oben in `:root` |
-| `assets/js/site.js` | Seidenstoff mit Namen, Gang an der Wand, Skizze zum Bild, Formular |
+| `assets/js/site.js` | Fenster zum Meer, Gang an der Wand, Skizze zum Bild, Formular |
 | `.htaccess` | HTTPS, Weiterleitungen, Sicherheits-Header |
 
 Dieses Repo ist öffentlich, Zugangsdaten gehören nicht hinein. `.vscode/` und `sftp.json` stehen deshalb in der `.gitignore`.
 
-Schriften: Libre Caslon Display und Hanken Grotesk, beide unter der SIL Open Font License (Lizenztexte in `assets/fonts/`).
+Schriften: Jost und Hanken Grotesk, beide unter der SIL Open Font License (Lizenztexte in `assets/fonts/`).
