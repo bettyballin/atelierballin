@@ -86,9 +86,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .leistungen p { font-size: 19px; max-width: 23em; color: #dbe5e6; }
 
 /* Person */
-.person { padding: clamp(90px, 14vh, 190px) var(--rand); display: grid; gap: 36px; }
+.person { padding: clamp(90px, 14vh, 190px) var(--rand); display: grid; grid-template-columns: 112px 1fr; column-gap: 24px; row-gap: 34px; align-items: end; }
 .person .foto { overflow: hidden; }
 .person .foto img { width: 100%; height: auto; aspect-ratio: .84; object-fit: cover; }
+.person .text { grid-column: 1 / -1; }
 .person .text { display: grid; gap: 22px; align-content: end; }
 .person .gross { font: 400 clamp(27px, 2.7vw, 44px)/1.18 var(--caslon); letter-spacing: -.01em; max-width: 16em; }
 .person .klein { color: var(--leise); max-width: 32em; }
@@ -137,7 +138,6 @@ body:has(> .schlicht) > main { flex: 1; }
   .schlicht .marke { display: block; }
   .kopf nav { width: 100%; }
   .schlicht .kopf nav { width: auto; }
-  .kopf nav a[hreflang] { margin-left: auto; }
   .auftakt canvas { height: 58%; }
   .auftakt h1 { font-size: min((100vw - 2 * var(--rand)) / 2.44, 20vh); line-height: .86; }
   .auftakt h1 span { display: block; }
@@ -157,10 +157,10 @@ body:has(> .schlicht) > main { flex: 1; }
   .schritte li:first-child { min-height: 100vh; }
   .schritte li:last-child { min-height: 100vh; padding: 0; }
   .leistungen li { grid-template-columns: 1fr minmax(0, 23em); align-items: end; gap: 40px; }
-  .person { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; row-gap: 0; }
-  .person .foto { grid-column: 1 / 6; grid-row: 1 / 3; }
-  .person .titel { grid-column: 5 / 13; grid-row: 1; font-size: clamp(64px, 11.4vw, 210px); position: relative; z-index: 1; align-self: start; padding-top: .5em; mix-blend-mode: normal; }
-  .person .text { grid-column: 7 / 13; grid-row: 2; }
+  .person { grid-template-columns: clamp(150px, 15vw, 250px) 1fr; column-gap: clamp(34px, 5vw, 90px); row-gap: 0; align-items: start; }
+  .person .foto { grid-row: 1 / 3; }
+  .person .titel { font-size: clamp(64px, 9.6vw, 180px); line-height: .8; margin-left: -.02em; }
+  .person .text { grid-column: 2; margin-top: clamp(30px, 4.4vw, 70px); }
   .kontakt { grid-template-columns: 6fr 5fr; }
 }
 

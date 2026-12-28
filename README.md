@@ -29,8 +29,9 @@ Nach einer Änderung an `site.css` oder `site.js` in den HTML-Dateien und in `co
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html`, `en/index.html` | Startseite auf Deutsch und Englisch |
-| `impressum.html`, `en/legal.html` | Impressum und Datenschutz |
+| `index.html` | Startseite (Englisch) |
+| `legal.html`, `impressum.html` | Impressum und Datenschutz, Englisch und Deutsch (die deutsche Fassung gilt) |
+| `en/index.html` | leitet die frühere Adresse `/en/` auf die Startseite |
 | `contact.php` | Kontaktformular, Empfänger und Absender stehen ganz oben |
 | `assets/css/site.css` | Gestaltung, Farben oben in `:root` |
 | `assets/js/site.js` | Seidenstoff, Gang an der Wand, Skizze zum Bild, Formular |

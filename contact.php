@@ -23,28 +23,15 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 header('Cache-Control: no-store');
 
 $wantsJson = strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
-$lang = (($_POST['lang'] ?? 'de') === 'en') ? 'en' : 'de';
 
 $text = [
-    'de' => [
-        'title_ok'    => 'Nachricht gesendet',
-        'ok'          => 'Danke, Ihre Nachricht ist angekommen. Ich melde mich bald.',
-        'title_err'   => 'Senden nicht möglich',
-        'invalid'     => 'Bitte füllen Sie Name, E-Mail und Nachricht korrekt aus.',
-        'failed'      => 'Das Senden hat nicht geklappt. Bitte schreiben Sie direkt an',
-        'back'        => 'Zurück zur Startseite',
-        'home'        => './',
-    ],
-    'en' => [
-        'title_ok'    => 'Message sent',
-        'ok'          => 'Thanks, your message has arrived. I will get back to you soon.',
-        'title_err'   => 'Could not send',
-        'invalid'     => 'Please fill in name, email and message correctly.',
-        'failed'      => 'Sending failed. Please write directly to',
-        'back'        => 'Back to homepage',
-        'home'        => 'en/',
-    ],
-][$lang];
+    'title_ok'  => 'Message sent',
+    'ok'        => 'Thank you, your message has arrived. I will be in touch soon.',
+    'title_err' => 'Could not send',
+    'invalid'   => 'Please fill in name, email and message correctly.',
+    'failed'    => 'Sending did not work. Please write directly to',
+    'back'      => 'Back to home page',
+];
 
 function respond(bool $ok, string $code, int $status, array $text, bool $wantsJson, string $to): void
 {
@@ -58,11 +45,11 @@ function respond(bool $ok, string $code, int $status, array $text, bool $wantsJs
     $title = $ok ? $text['title_ok'] : $text['title_err'];
     $msg   = $ok ? $text['ok'] : ($code === 'invalid' ? $text['invalid'] : $text['failed'] . ' ' . $to . '.');
     $h = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
-    echo '<!DOCTYPE html><html lang="' . ($text['home'] === 'en/' ? 'en' : 'de') . '"><head><meta charset="UTF-8">'
+    echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
-        . '<title>' . $h($title) . '</title><link rel="stylesheet" href="assets/css/site.css?v=c85da444"></head>'
+        . '<title>' . $h($title) . '</title><link rel="stylesheet" href="assets/css/site.css?v=e19b7033"></head>'
         . '<body><main class="wrap"><div class="schmal"><h1>' . $h($title) . '</h1><p>' . $h($msg) . '</p>'
-        . '<p><a class="knopf" href="' . $h($text['home']) . '">' . $h($text['back']) . '</a></p></div></main></body></html>';
+        . '<p><a class="knopf" href="./">' . $h($text['back']) . '</a></p></div></main></body></html>';
     exit;
 }
 
@@ -108,11 +95,10 @@ if ($len($name) < 2 || $len($message) < 10 || !filter_var($email, FILTER_VALIDAT
     respond(false, 'invalid', 422, $text, $wantsJson, $TO);
 }
 
-$subject = ($lang === 'de' ? 'Kontaktanfrage über atelierballin.de von ' : 'Contact request via atelierballin.de from ') . $name;
-$body = ($lang === 'de' ? "Name: " : "Name: ") . $name . "\n"
-      . ($lang === 'de' ? "E-Mail: " : "Email: ") . $email . "\n"
-      . ($lang === 'de' ? "Sprache: " : "Language: ") . $lang . "\n"
-      . ($lang === 'de' ? "Zeit: " : "Time: ") . date('Y-m-d H:i') . "\n\n"
+$subject = 'Contact request via atelierballin.de from ' . $name;
+$body = "Name: " . $name . "\n"
+      . "Email: " . $email . "\n"
+      . "Time: " . date('Y-m-d H:i') . "\n\n"
       . $message . "\n";
 
 $headers = [
