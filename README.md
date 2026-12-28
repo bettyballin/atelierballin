@@ -31,9 +31,9 @@ cd ~/atelierballin && git pull
 | `impressum.html`, `en/legal.html` | Impressum und Datenschutz |
 | `contact.php` | Kontaktformular, Empfänger und Absender stehen ganz oben |
 | `assets/css/site.css` | Gestaltung, Farben oben in `:root` |
-| `assets/js/site.js` | Seidenstoff, Animationen, Formular |
+| `assets/js/site.js` | Seidenstoff mit Namen, Gang an der Wand, Skizze zum Bild, Formular |
 | `.htaccess` | HTTPS, Weiterleitungen, Sicherheits-Header |
 
 Dieses Repo ist öffentlich, Zugangsdaten gehören nicht hinein. `.vscode/` und `sftp.json` stehen deshalb in der `.gitignore`.
 
-Schriften: Bodoni Moda und Figtree, beide unter der SIL Open Font License (Lizenztexte in `assets/fonts/`).
+Schriften: Libre Caslon Display und Hanken Grotesk, beide unter der SIL Open Font License (Lizenztexte in `assets/fonts/`).
