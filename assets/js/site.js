@@ -67,7 +67,7 @@ gl_FragColor=vec4(c,1.);
     const u = {};
     ['r', 't', 'm', 'auf', 'weg'].forEach((n) => { u[n] = g.getUniformLocation(P, n); });
 
-    let guete = 1, schnitt = 16, takte = 0;   // Auflösung, sinkt auf langsamen Geräten
+    let guete = 1, schnitt = 16, takte = 0;   // Auflösung, sinkt unter etwa 24 Bildern pro Sekunde (der Stromsparmodus am iPhone läuft mit 30 und bleibt scharf)
     const groesse = () => {
       const w = cv.clientWidth, h = cv.clientHeight;
       if (!w || !h) return;
@@ -97,7 +97,7 @@ gl_FragColor=vec4(c,1.);
       z.weg = klemme(scrollY / (buehne.offsetHeight || 1));
       if (!z.sichtbar) return;
       schnitt += (dt - schnitt) * 0.05;
-      if (++takte > 70 && schnitt > 27 && guete > 0.5) { guete *= 0.72; takte = 0; schnitt = 16; groesse(); }
+      if (++takte > 70 && schnitt > 42 && guete > 0.5) { guete *= 0.72; takte = 0; schnitt = 16; groesse(); }
       z.zeit += dt * 0.0003;
       z.auf = Math.min(1.6, z.auf + dt * 0.00062);
       const k = 1 - Math.pow(0.996, dt);
